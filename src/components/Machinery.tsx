@@ -20,7 +20,7 @@ interface Machine {
 const MACHINES: Machine[] = [
   {
     id: "milacron-450",
-    number: "01/07",
+    number: "01/08",
     brand: "Milacron",
     name: "Milacron Hydron Servo 450 Ton",
     image: "/mahalaxmi_milacron_hydron_servo_450.webp",
@@ -31,7 +31,7 @@ const MACHINES: Machine[] = [
   },
   {
     id: "milacron-150",
-    number: "02/07",
+    number: "02/08",
     brand: "Milacron",
     name: "Milacron N-Series 150 Eco",
     image: "/mahalaxmi_150_ton_machine.webp",
@@ -42,7 +42,7 @@ const MACHINES: Machine[] = [
   },
   {
     id: "sparkonix-edm",
-    number: "03/07",
+    number: "03/08",
     brand: "Sparkonix",
     name: "Sparkonix EDM Machines",
     image: "/mahalaxmi_sparkonix_2_machines.webp",
@@ -53,7 +53,7 @@ const MACHINES: Machine[] = [
   },
   {
     id: "bfw-bmv-9500",
-    number: "04/07",
+    number: "04/08",
     brand: "BFW",
     name: "BFW BMV PRO 9500 HD",
     image: "/mahalaxmi_bmv_pro_9500_hd.webp",
@@ -64,7 +64,7 @@ const MACHINES: Machine[] = [
   },
   {
     id: "stm-vl-1570",
-    number: "05/07",
+    number: "05/08",
     brand: "STM",
     name: "STM VL 1570",
     image: "/mahalaxmi_stm_vl1570.webp",
@@ -75,7 +75,7 @@ const MACHINES: Machine[] = [
   },
   {
     id: "jyoti-vmc-1260",
-    number: "06/07",
+    number: "06/08",
     brand: "Jyoti",
     name: "Jyoti VMC 1260",
     image: "/mahalaxmi_jyoti_vmc_1260.webp",
@@ -86,7 +86,7 @@ const MACHINES: Machine[] = [
   },
   {
     id: "haas-vf3yt",
-    number: "07/07",
+    number: "07/08",
     brand: "HAAS",
     name: "HAAS VF-3YT",
     image: "/mahalaxmi_haas_vf3yt.webp",
@@ -94,6 +94,17 @@ const MACHINES: Machine[] = [
       "Advanced CNC machining technology delivering precision, consistency and dependable manufacturing performance.",
     type: "Extended Travel CNC",
     specHighlight: "High-Precision HAAS Control · Tight Tolerance Tooling",
+  },
+  {
+    id: "pinnacle-fasgm-12060",
+    number: "08/08",
+    brand: "Pinnacle",
+    name: "Pinnacle FASGM 12060",
+    image: "/mahalaxmi_pinnacle_fasgm12060.webp",
+    description:
+      "Fully automatic hydraulic surface grinder for flat, parallel and finely finished mould plates and tool components.",
+    type: "Surface Grinding",
+    specHighlight: "1200 × 600 mm Table · Fully Automatic Precision Grinding",
   },
 ];
 

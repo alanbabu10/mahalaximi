@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import ProductsGallery from "@/components/ProductsGallery";
+import ProductionVideos from "@/components/ProductionVideos";
 import ReadyBanner from "@/components/ReadyBanner";
 
 export const metadata: Metadata = {
@@ -34,6 +35,9 @@ export default function ProductsPage() {
 
       {/* 3. Full Products Gallery */}
       <ProductsGallery showHeading={false} className="border-b border-[#E5E5E5]" />
+
+      {/* 3b. How our products are made (shop-floor videos) */}
+      <ProductionVideos className="border-b border-[#E5E5E5]" />
 
       {/* 4. Ready To Work With Us CTA */}
       <ReadyBanner />

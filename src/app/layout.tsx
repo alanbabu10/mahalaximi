@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import FloatingContact from "@/components/FloatingContact";
+import PageLoader from "@/components/PageLoader";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -48,6 +49,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-icon.png" />
       </head>
       <body className="min-h-screen bg-white text-[#080808] font-sans antialiased selection:bg-[#E51E2A] selection:text-white">
+        <PageLoader />
         {children}
         <FloatingContact />
       </body>

@@ -22,12 +22,19 @@ const RAYS = [
 
 const src = (name: string) => `/images/prakash-group/prakash-${name}.png`;
 
-export default function PrakashGroupLogo({ className = "" }: { className?: string }) {
+type Props = {
+  className?: string;
+  /** Play the intro straight away (page loader) instead of waiting to scroll into view. */
+  autoplay?: boolean;
+};
+
+export default function PrakashGroupLogo({ className = "", autoplay = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const loading = autoplay ? "eager" : "lazy";
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || autoplay) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // Hide until scrolled into view, then play the intro once.
@@ -43,7 +50,7 @@ export default function PrakashGroupLogo({ className = "" }: { className?: strin
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [autoplay]);
 
   return (
     <div
@@ -51,6 +58,7 @@ export default function PrakashGroupLogo({ className = "" }: { className?: strin
       className={`pg-logo ${className}`}
       role="img"
       aria-label="Prakash Group logo"
+      data-state={autoplay ? "play" : undefined}
     >
       {RAYS.map((name, i) => (
         // eslint-disable-next-line @next/next/no-img-element
@@ -59,18 +67,18 @@ export default function PrakashGroupLogo({ className = "" }: { className?: strin
           src={src(name)}
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          loading={loading}
           decoding="async"
           className="pg-layer pg-ray"
           style={{ "--i": i } as React.CSSProperties}
         />
       ))}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src("line")} alt="" aria-hidden="true" loading="lazy" className="pg-layer pg-line" />
+      <img src={src("line")} alt="" aria-hidden="true" loading={loading} className="pg-layer pg-line" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src("prakash")} alt="" aria-hidden="true" loading="lazy" className="pg-layer pg-word" />
+      <img src={src("prakash")} alt="" aria-hidden="true" loading={loading} className="pg-layer pg-word" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src("group")} alt="" aria-hidden="true" loading="lazy" className="pg-layer pg-group" />
+      <img src={src("group")} alt="" aria-hidden="true" loading={loading} className="pg-layer pg-group" />
     </div>
   );
 }
