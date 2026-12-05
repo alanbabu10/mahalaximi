@@ -128,7 +128,19 @@ export default function ContactContent() {
       "",
       formData.message.trim(),
     ].join("\n");
-    window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
+    const url = whatsappUrl(text);
+
+    // Phones: open WhatsApp in the same tab, which hands off to the app and is
+    // never blocked. Desktop: try a new tab, and fall back to the same tab if
+    // the browser blocks the popup.
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const popup = isMobile ? null : window.open(url, "_blank");
+    if (popup) {
+      popup.opener = null;
+    } else {
+      window.location.href = url;
+      return;
+    }
 
     setIsSubmitting(true);
     setTimeout(() => {
