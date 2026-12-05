@@ -8,7 +8,6 @@ import Industries from "@/components/Industries";
 import ProductsMarquee from "@/components/ProductsMarquee";
 import Process from "@/components/Process";
 import ClientLogos from "@/components/ClientLogos";
-import Testimonials from "@/components/Testimonials";
 import OfficeShowcase from "@/components/OfficeShowcase";
 import { locations } from "@/data/company";
 import ReadyBanner from "@/components/ReadyBanner";
@@ -74,9 +73,6 @@ export default function Home() {
 
       {/* 9. Client Logos Marquee */}
       <ClientLogos />
-
-      {/* 10. Client Testimonials */}
-      <Testimonials />
 
       {/* 11. Our Facility (Kerala works photo; both units on /contact) */}
       <OfficeShowcase />
