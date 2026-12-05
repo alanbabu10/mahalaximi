@@ -118,7 +118,7 @@ export default function PageLoader() {
       <div className="page-loader__inner">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/logo.png"
+          src="/images/logo-loader.webp"
           alt="Mahalaxmi Tools & Plastic Industries"
           width={120}
           height={120}

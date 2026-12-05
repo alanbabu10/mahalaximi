@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import FloatingContact from "@/components/FloatingContact";
 import PageLoader from "@/components/PageLoader";
+import { siteUrl } from "@/data/site";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -12,6 +13,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Mahalaxmi Tools & Plastic Industries | Precision Manufacturing Solutions",
   description:
     "Mahalaxmi Tools & Plastic Industries LLP, Cherthala, Kerala: injection, blow and PET moulds, moulding and CNC machining, with a built capacity of up to 40 moulds per month.",
