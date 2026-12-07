@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Mahalaxmi Tools & Plastic Industries | Precision Manufacturing Solutions",
   description:
-    "Mahalaxmi Tools & Plastic Industries LLP, Cherthala, Kerala: injection, blow and PET moulds, moulding and CNC machining, with a built capacity of up to 40 moulds per month.",
+    "Mahalaxmi Tools & Plastic Industries LLP, Cherthala, Keralam: injection, blow and PET moulds, moulding and CNC machining, with a built capacity of up to 40 moulds per month.",
   keywords: [
     "Mahalaxmi Tools",
     "Plastic Industries",

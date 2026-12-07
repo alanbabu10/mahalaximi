@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
-import { keralaUnit, mapsDirectionsUrl } from "@/data/company";
+import { keralaUnit, locations, mapsDirectionsUrl, mapsSearchUrl } from "@/data/company";
 
-// Home page: Kerala works photo. Full address cards for both units live on
-// the Contact page.
+// Home page: Keralam works photo, then all three units in order. Phone and
+// email for each unit are on the Contact page.
 export default function OfficeShowcase() {
   return (
     <section
@@ -23,7 +23,7 @@ export default function OfficeShowcase() {
 
           <div className="text-center max-w-[620px] mx-auto mb-10 sm:mb-12">
             <h2 className="text-[32px] sm:text-[40px] font-bold text-[#080808] tracking-tight">
-              Manufacturing Works, Kerala
+              Manufacturing Works, Keralam
             </h2>
           </div>
         </ScrollReveal>
@@ -32,7 +32,7 @@ export default function OfficeShowcase() {
           <div className="relative rounded-[6px] overflow-hidden border border-[#E5E5E5] bg-neutral-900 shadow-xs group">
             <Image
               src="/images/office-kerala.jpg"
-              alt="Kerala office"
+              alt="Keralam office"
               width={1600}
               height={908}
               loading="lazy"
@@ -77,6 +77,37 @@ export default function OfficeShowcase() {
             </div>
           </div>
         </ScrollReveal>
+
+        <ul className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+          {locations.map((loc, i) => (
+            <li key={loc.id} className="flex">
+              <ScrollReveal direction="up" duration={650} delay={i * 100} className="flex w-full">
+                <a
+                  href={mapsSearchUrl(loc)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${loc.unit}, ${loc.locality}: open in Google Maps`}
+                  className="w-full bg-white border border-[#E5E5E5] rounded-[6px] p-5 sm:p-6 shadow-xs hover:border-[#E51E2A] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E51E2A]"
+                >
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-[#E51E2A]">
+                    {loc.unit} · {loc.label}
+                  </span>
+                  {loc.name && (
+                    <span className="mt-1.5 block text-[16px] font-bold text-[#080808] tracking-tight">
+                      {loc.name}
+                    </span>
+                  )}
+                  <span className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-[#555555]">
+                    <MapPin className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#E51E2A]" />
+                    <span>
+                      {loc.addressLines.join(", ")}, {loc.locality}, {loc.region} {loc.postalCode}
+                    </span>
+                  </span>
+                </a>
+              </ScrollReveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

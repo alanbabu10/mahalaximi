@@ -16,6 +16,7 @@ import PageHero from "@/components/PageHero";
 import ScrollReveal from "@/components/ScrollReveal";
 import {
   keralaUnit,
+  locations,
   mapsEmbedUrl,
   mapsSearchUrl,
   mumbaiUnit,
@@ -206,39 +207,28 @@ export default function ContactContent() {
                         <MapPin className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#777777]">
-                          {keralaUnit.unit} · Works, Kerala
-                        </span>
-                        <a
-                          href={mapsSearchUrl(keralaUnit)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block hover:text-[#E51E2A] transition-colors"
-                        >
-                          <span className="block text-[13.5px] font-medium text-[#080808] mt-0.5">
-                            {keralaUnit.name}
-                          </span>
-                          <span className="block text-[12.5px] text-[#555555]">
-                            {keralaUnit.addressLines.join(", ")}, {keralaUnit.locality}, {keralaUnit.region} {keralaUnit.postalCode}
-                          </span>
-                        </a>
-
-                        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#777777] mt-3">
-                          {mumbaiUnit.unit} · Corporate Office, Mumbai
-                        </span>
-                        <a
-                          href={mapsSearchUrl(mumbaiUnit)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block hover:text-[#E51E2A] transition-colors"
-                        >
-                          <span className="block text-[13.5px] font-medium text-[#080808] mt-0.5">
-                            {mumbaiUnit.name}
-                          </span>
-                          <span className="block text-[12.5px] text-[#555555]">
-                            {mumbaiUnit.addressLines.join(", ")}, {mumbaiUnit.locality}, {mumbaiUnit.region} {mumbaiUnit.postalCode}
-                          </span>
-                        </a>
+                        {locations.map((loc) => (
+                          <div key={loc.id} className="mt-3 first:mt-0">
+                            <span className="block text-[11px] font-bold uppercase tracking-wider text-[#777777]">
+                              {loc.unit} · {loc.label}
+                            </span>
+                            <a
+                              href={mapsSearchUrl(loc)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block hover:text-[#E51E2A] transition-colors"
+                            >
+                              {loc.name && (
+                                <span className="block text-[13.5px] font-medium text-[#080808] mt-0.5">
+                                  {loc.name}
+                                </span>
+                              )}
+                              <span className="block text-[12.5px] text-[#555555]">
+                                {loc.addressLines.join(", ")}, {loc.locality}, {loc.region} {loc.postalCode}
+                              </span>
+                            </a>
+                          </div>
+                        ))}
                       </div>
                     </div>
 
@@ -277,7 +267,7 @@ export default function ContactContent() {
                           className="text-[13.5px] font-semibold text-[#080808] hover:text-[#E51E2A] transition-colors mt-0.5 block"
                         >
                           {keralaUnit.phoneDisplay}{" "}
-                          <span className="font-normal text-[#777777]">(Kerala)</span>
+                          <span className="font-normal text-[#777777]">(Keralam)</span>
                         </a>
                         <a
                           href={mumbaiUnit.phoneHref}
@@ -593,7 +583,7 @@ export default function ContactContent() {
                   <div className="flex items-center gap-2 mb-1">
                     <div className="w-[14px] h-[2px] bg-[#E51E2A]" />
                     <span className="text-[11px] font-bold text-[#E51E2A] uppercase tracking-wider">
-                      KERALA WORKS · {keralaUnit.unit.toUpperCase()}
+                      KERALAM WORKS · {keralaUnit.unit.toUpperCase()}
                     </span>
                   </div>
                   <h3 className="text-[20px] font-bold text-[#080808]">
@@ -608,7 +598,7 @@ export default function ContactContent() {
               {/* Styled Maps Interactive Frame */}
               <div className="w-full h-[360px] sm:h-[420px] rounded-[6px] border border-[#E5E5E5] overflow-hidden shadow-xs relative bg-neutral-100">
                 <iframe
-                  title="Mahalaxmi Tools & Plastic Industries, Cherthala, Kerala on Google Maps"
+                  title="Mahalaxmi Tools & Plastic Industries, Cherthala, Keralam on Google Maps"
                   src={mapsEmbedUrl(keralaUnit)}
                   width="100%"
                   height="100%"

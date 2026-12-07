@@ -61,9 +61,9 @@ export default function Navbar() {
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform"
                 />
               </div>
-              <span className="font-bold text-[16px] sm:text-[17px] text-[#080808] tracking-tight leading-tight hidden sm:block md:hidden lg:block">
+              <span className="font-bold text-[16px] sm:text-[17px] text-[#E51E2A] tracking-tight leading-tight hidden sm:block md:hidden lg:block">
                 MAHALAXMI
-                <span className="text-[#E51E2A] block text-[11px] font-semibold tracking-wider uppercase">
+                <span className="text-[var(--logo-blue)] block text-[11px] font-semibold tracking-wider uppercase">
                   Tools &amp; Plastics
                 </span>
               </span>

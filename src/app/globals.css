@@ -5,6 +5,7 @@
   --foreground: #080808;
   --primary-red: #E51E2A;
   --brand-navy: #30467F;
+  --logo-blue: #03337d; /* sampled from logo.png */
   --brand-border: #E5E5E5;
 }
 
@@ -225,7 +226,7 @@ body {
   font-weight: 800;
   font-size: 1.35rem;
   letter-spacing: 0.08em;
-  color: #080808;
+  color: var(--primary-red);
   line-height: 1.2;
   animation: page-loader-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
 }
@@ -237,7 +238,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #e51e2a;
+  color: var(--logo-blue);
 }
 
 .page-loader__bar {

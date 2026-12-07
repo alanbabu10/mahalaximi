@@ -9,7 +9,7 @@ import ProductsMarquee from "@/components/ProductsMarquee";
 import Process from "@/components/Process";
 import ClientLogos from "@/components/ClientLogos";
 import OfficeShowcase from "@/components/OfficeShowcase";
-import { locations } from "@/data/company";
+import { googleProfileUrl, locations } from "@/data/company";
 import ReadyBanner from "@/components/ReadyBanner";
 import Footer from "@/components/Footer";
 
@@ -20,11 +20,13 @@ const organizationJsonLd = {
   alternateName: "MTPI",
   description:
     "Precision tooling, mould development and plastic injection moulding.",
-  location: locations.map((loc) => ({
+  // A LocalBusiness needs a name, so units without one are skipped.
+  location: locations.filter((loc) => loc.name).map((loc) => ({
     "@type": "LocalBusiness",
     name: `${loc.name} (${loc.unit}, ${loc.locality})`,
-    telephone: loc.phoneHref.replace("tel:", ""),
+    telephone: loc.phoneHref?.replace("tel:", ""),
     email: loc.email,
+    hasMap: googleProfileUrl(loc),
     address: {
       "@type": "PostalAddress",
       streetAddress: loc.addressLines.join(", "),
@@ -74,7 +76,7 @@ export default function Home() {
       {/* 9. Client Logos Marquee */}
       <ClientLogos />
 
-      {/* 11. Our Facility (Kerala works photo; both units on /contact) */}
+      {/* 11. Our Facility (Keralam works photo and all three units) */}
       <OfficeShowcase />
 
       {/* 12. Ready to Work With Us Banner */}

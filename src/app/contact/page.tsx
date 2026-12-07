@@ -25,7 +25,7 @@ export default function ContactPage() {
       {/* 2. Interactive Contact Form & Facility Information */}
       <ContactContent />
 
-      {/* 3. Our Locations (Mumbai & Kerala units) */}
+      {/* 3. Our Locations (Units 1, 2 and 3) */}
       <Locations />
 
       {/* 4. Global Footer */}

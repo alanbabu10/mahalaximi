@@ -2,6 +2,8 @@ import Image from "next/image";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
 import {
+  googleProfileUrl,
+  kandivliUnit,
   keralaUnit,
   mapsDirectionsUrl,
   mumbaiUnit,
@@ -14,9 +16,11 @@ function LocationDetails({ loc }: { loc: Location }) {
       <span className="text-[11px] font-bold uppercase tracking-wider text-[#E51E2A] block">
         {loc.unit} · {loc.label}
       </span>
-      <h3 className="mt-1.5 text-[20px] sm:text-[22px] font-bold text-[#080808] tracking-tight">
-        {loc.name}
-      </h3>
+      {loc.name && (
+        <h3 className="mt-1.5 text-[20px] sm:text-[22px] font-bold text-[#080808] tracking-tight">
+          {loc.name}
+        </h3>
+      )}
 
       <div className="mt-5 space-y-3.5 pt-4 border-t border-[#F0F0F0]">
         <div className="flex items-start gap-3 text-[13.5px] text-[#555555] leading-relaxed">
@@ -33,38 +37,53 @@ function LocationDetails({ loc }: { loc: Location }) {
           </address>
         </div>
 
-        <div className="flex items-center gap-3 text-[13.5px]">
-          <Phone className="w-4 h-4 text-[#E51E2A] flex-shrink-0" />
-          <a
-            href={loc.phoneHref}
-            className="font-semibold text-[#080808] hover:text-[#E51E2A] transition-colors"
-          >
-            {loc.phoneDisplay}
-          </a>
-        </div>
+        {loc.phoneHref && (
+          <div className="flex items-center gap-3 text-[13.5px]">
+            <Phone className="w-4 h-4 text-[#E51E2A] flex-shrink-0" />
+            <a
+              href={loc.phoneHref}
+              className="font-semibold text-[#080808] hover:text-[#E51E2A] transition-colors"
+            >
+              {loc.phoneDisplay}
+            </a>
+          </div>
+        )}
 
-        <div className="flex items-center gap-3 text-[13.5px] min-w-0">
-          <Mail className="w-4 h-4 text-[#E51E2A] flex-shrink-0" />
-          <a
-            href={`mailto:${loc.email}`}
-            className="font-semibold text-[#080808] hover:text-[#E51E2A] transition-colors break-all"
-          >
-            {loc.email}
-          </a>
-        </div>
+        {loc.email && (
+          <div className="flex items-center gap-3 text-[13.5px] min-w-0">
+            <Mail className="w-4 h-4 text-[#E51E2A] flex-shrink-0" />
+            <a
+              href={`mailto:${loc.email}`}
+              className="font-semibold text-[#080808] hover:text-[#E51E2A] transition-colors break-all"
+            >
+              {loc.email}
+            </a>
+          </div>
+        )}
       </div>
 
-      <div className="mt-auto pt-6">
+      <div className="mt-auto pt-6 flex flex-wrap items-center gap-[10px]">
         <a
           href={mapsDirectionsUrl(loc)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center h-[38px] px-[18px] text-[13.5px] font-medium text-white bg-[#E51E2A] hover:bg-[#CC1622] rounded-[4px] transition-colors shadow-xs whitespace-nowrap group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E51E2A]"
-          aria-label={`Get directions to ${loc.name}, ${loc.locality}`}
+          aria-label={`Get directions to ${loc.unit}, ${loc.locality}`}
         >
           <span>Get Directions</span>
           <ArrowUpRight className="w-3.5 h-3.5 ml-1.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
+        {loc.google && (
+          <a
+            href={googleProfileUrl(loc)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center h-[38px] px-[18px] text-[13.5px] font-medium text-[#080808] bg-white border border-[#E5E5E5] hover:border-[#E51E2A] hover:text-[#E51E2A] rounded-[4px] transition-colors whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E51E2A]"
+            aria-label={`${loc.name} on Google`}
+          >
+            View on Google
+          </a>
+        )}
       </div>
     </>
   );
@@ -90,45 +109,43 @@ export default function Locations({ className = "" }: { className?: string }) {
               Our Locations
             </h2>
             <p className="mt-3 text-[14px] sm:text-[15px] text-[#555555]">
-              Our manufacturing works in Kerala and corporate office in Mumbai.
+              Two units in Mumbai and our manufacturing works in Keralam.
             </p>
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-          {/* Unit 2: Kerala works, shown first and larger with the office photo */}
-          <ScrollReveal
-            direction="left"
-            duration={750}
-            className="lg:col-span-7 flex"
-          >
-            <div className="bg-white border border-[#E5E5E5] rounded-[6px] overflow-hidden shadow-xs hover:border-[#E51E2A] transition-colors flex flex-col w-full group">
-              <div className="relative w-full h-[220px] sm:h-[280px] bg-neutral-100 overflow-hidden">
+        {/* Unit order 1, 2, 3. Only the Keralam works has a photo. */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {[mumbaiUnit, kandivliUnit].map((loc, i) => (
+            <ScrollReveal
+              key={loc.id}
+              direction="up"
+              duration={750}
+              delay={i * 100}
+              className="flex"
+            >
+              <div className="bg-white border border-[#E5E5E5] rounded-[6px] p-6 sm:p-7 shadow-xs hover:border-[#E51E2A] transition-colors flex flex-col w-full">
+                <LocationDetails loc={loc} />
+              </div>
+            </ScrollReveal>
+          ))}
+
+          <ScrollReveal direction="up" duration={750} className="lg:col-span-2 flex">
+            <div className="bg-white border border-[#E5E5E5] rounded-[6px] overflow-hidden shadow-xs hover:border-[#E51E2A] transition-colors grid grid-cols-1 lg:grid-cols-2 w-full group">
+              <div className="relative w-full h-[220px] sm:h-[280px] lg:h-full bg-neutral-100 overflow-hidden">
                 <Image
                   src="/images/office-kerala.jpg"
-                  alt="Kerala office"
+                  alt="Keralam office"
                   width={1600}
                   height={908}
                   loading="lazy"
-                  sizes="(max-width: 1024px) 100vw, 640px"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="w-full h-full lg:absolute lg:inset-0 object-cover transition-transform duration-500 group-hover:scale-102"
                 />
               </div>
-              <div className="p-6 sm:p-7 flex-1 flex flex-col">
+              <div className="p-6 sm:p-7 flex flex-col">
                 <LocationDetails loc={keralaUnit} />
               </div>
-            </div>
-          </ScrollReveal>
-
-          {/* Unit 1: Mumbai corporate office */}
-          <ScrollReveal
-            direction="right"
-            duration={750}
-            delay={100}
-            className="lg:col-span-5 flex"
-          >
-            <div className="bg-white border border-[#E5E5E5] rounded-[6px] p-6 sm:p-7 shadow-xs hover:border-[#E51E2A] transition-colors flex flex-col w-full">
-              <LocationDetails loc={mumbaiUnit} />
             </div>
           </ScrollReveal>
         </div>
